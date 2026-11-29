@@ -24,6 +24,7 @@ To be added.
 
 ## Functions
 
+- Stick to deterministic functional-style global functions where possible unless the human instructs you otherwise. Avoid member functions and vtables.
 - When a function calls a helper or callback of its own, prefix the helper with the caller's name: `read_sector()` and `read_sector_callback()`.
 - Callbacks go last in the list of parameters, because they are invoked last.
 - Use an options struct when arguments can be mixed up. A function taking two `u64`s must use one. If an argument can be `null`, name it so `null` at the call site is clear. Pass dependencies like an allocator positionally, most general first.
