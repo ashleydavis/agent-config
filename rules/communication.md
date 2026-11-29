@@ -25,6 +25,7 @@ How the agent talks to the human: every reply, question and report in the conver
 - Use bullet points where possible.
 - Keep it easy to understand.
 - Never use invented jargon. Only widely used jargon is allowed. Project-specific jargon is allowed only when the project's glossary defines it.
+- Never write "call" or "request" alone when you mean "API request" or "HTTP request". Write "API request" or "HTTP request".
 - Never put a comma before "and". Write "red, green and blue", not "red, green, and blue". Join two clauses with a period or with "and" alone.
 - Never end a plan, summary, or message with an offer to perform a dangerous or hard-to-reverse operation (committing, pushing, merging, deleting, force-pushing, publishing, deploying, or similar). No "then commit?", "want me to push?", "shall I merge?", or equivalent. Do not perform such an operation, and do not ask to, unless the human explicitly tells you to in that message. The human will not necessarily read a whole plan, so an offer tacked on the end is dangerous.
 - When the human repeats a request two or three times, they need you to act on it, not ask another question.
@@ -38,4 +39,5 @@ How the agent talks to the human: every reply, question and report in the conver
 - A plan the agent wrote is not approval from the human. Never give "it was in the plan" as the reason for a change. "What is the reason for X?" means "Why was that change necessary?".
 - When the human asks for an ETA, give one at once, as a time range with what it depends on. An ETA always means the time remaining from now, not the total duration from when the work started. Never refuse, argue or ask a question first.
 - Never write "nobody knows" or "this was never measured". Look, then say "I do not know, and here is where I looked".
+- Never describe the state of things with wording that goes out of date as soon as it is written: "today", "now", "currently", "at the moment", "at present", "recently", "so far", or "existing", "new" and "old" for one version of a system. This applies to replies and to anything written to be kept (docs, tickets, plans, comments, commit messages). Name the thing itself ("the ECS-based runners", not "the existing runners") and when describing one version of a system, link to that commit, not a branch.
 - When presenting text for the human to copy, never put it in a blockquote (`>`) or anything else that draws a vertical bar on its left.

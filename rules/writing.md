@@ -2,6 +2,8 @@
 
 These rules apply to everything written in code (comments and text the code displays), commit messages and docs.
 
+The rules in `~/agent-config/rules/communication.md` that cover wording apply here too. Do not repeat them in this file.
+
 The human can explicitly ask to override any of these rules. When they do, follow the request and do not argue against it.
 
 These rules apply only to new writing and to writing being edited. Do not rewrite existing comments, commit messages or docs just to make them match these rules unless the human has explicitly asked for that.
@@ -26,8 +28,8 @@ These rules apply only to new writing and to writing being edited. Do not rewrit
 - Never document code, options or features that do not exist, whether by describing them or by pointing out their absence ("with no namespace prefix", "there is no config file"). Planned features are the exception, under the rule below on writing as though everything exists.
 - Never write `mise exec --` in docs, READMEs, comments or script help text. Users run commands without it. It is only for commands Claude runs itself.
 - Plans are temporary and get deleted. Never reference a plan from anything that stays: docs, code, comments or commit messages.
-- No serial comma. Write "Linux, Windows and macOS", never "Linux, Windows, and macOS". Where a list reads ambiguously without it, rephrase the sentence.
-- Never use invented jargon. Only widely used jargon is allowed. Project-specific jargon is allowed only when the project's glossary defines it. No filler and no made-up examples.
+- Where a list reads ambiguously without a serial comma, rephrase the sentence.
+- No filler and no made-up examples.
 - Write every document as though everything already exists, including all planned features. No "will", "once this is built", "the plan is to", "eventually", "not yet implemented". The human uses the docs to judge whether a project plan will work, so they must read as though the plan is finished.
 - Plain words and short sentences. One idea per sentence, no clauses stacked on the end, and the same word for the same thing every time it appears.
 - Say what a thing does rather than characterising it. A sentence a reader has to decode is worse than no sentence.
