@@ -28,6 +28,7 @@ To be added.
 - When a function calls a helper or callback of its own, prefix the helper with the caller's name: `read_sector()` and `read_sector_callback()`.
 - Callbacks go last in the list of parameters, because they are invoked last.
 - Use an options struct when arguments can be mixed up. A function taking two `u64`s must use one. If an argument can be `null`, name it so `null` at the call site is clear. Pass dependencies like an allocator positionally, most general first.
+- Place an options struct immediately before the first function that uses it.
 - If an argument over 16 bytes should not be copied, pass it as `*const`, to catch accidental copies on the stack.
 - Construct larger structs in place by passing an out pointer to `init`, rather than returning them by value. If any field is built in place, build the whole containing struct in place too.
 
@@ -38,15 +39,21 @@ To be added.
 
 ## Formatting
 
+- Wrap the body of every `if` statement in curly brackets, even when it is one line.
 - Run `zig fmt` only on code that is already formatted with it. Never let it cause large formatting-only changes to existing code.
 - Hard limit all lines to at most 100 columns. To wrap a signature, call or data structure, add a trailing comma and let `zig fmt` do the rest.
 - Use blank lines to group a resource allocation with its `defer`: a blank line before the allocation and after the `defer`, so leaks are easier to spot.
 
 ## Naming
 
-- Use `snake_case` for function and variable names.
-- Use kebab-case for file names: `open-repo.zig`, never `open_repo.zig`.
+- Use `snake_case` for function, variable and file names.
+- Make every function `pub` so a unit test can reach it, and prefix with two underscores a function that is intended to be private and exposed only for its test: `renameIntoPlace` becomes `__renameIntoPlace`.
 - Give names meaning beyond their type. `gpa: Allocator` and `arena: Allocator` say more than `allocator: Allocator`.
+- Name a function so it says what it does or what it returns; a bare noun naming only the type is too little.
+
+## Memory
+
+- Do not create arena allocators unless requested by or approved by the human.
 
 ## Error handling
 
@@ -64,4 +71,4 @@ To be added.
   ```
 
   A package root that re-exports its modules must also reference each one in its own `test` block, or their tests never run.
-- Every Zig test uses `std.testing.allocator`, so a leak fails the test rather than being invisible, and everything that can fail to allocate gets a `std.testing.checkAllAllocationFailures` test.
+- Every Zig test uses `std.testing.allocator`, never an arena allocator, so a leak fails the test rather than being invisible, and everything that can fail to allocate gets a `std.testing.checkAllAllocationFailures` test.
