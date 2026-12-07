@@ -44,7 +44,8 @@ To be added.
 
 ## Naming
 
-- Use `snake_case` for function, variable and file names.
+- Use `snake_case` for function and variable names.
+- Use kebab-case for file names: `open-repo.zig`, never `open_repo.zig`.
 - Give names meaning beyond their type. `gpa: Allocator` and `arena: Allocator` say more than `allocator: Allocator`.
 
 ## Error handling

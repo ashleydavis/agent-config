@@ -25,6 +25,7 @@
 - When the human says "make a note" during a conversation, write a note that stands on its own: what it is about and what should change, taken from the conversation. Never paste their last message as the note. A note given as text after `/notes:add` is still recorded word for word.
 - A request to create a todo list is not a request to action the todo list.
 - Docs are often stored in ./docs/
+- Every repo, every package, every script and every other significant thing has a `README.md`. It starts with the thing's name, then a short, simple description of it with no jargon, then docs on how to use it, understand it, deploy it and work with it.
 - New plans usually go in ./docs/plans/new/
 - Completed plans usually go in ./docs/plan/done
 - Only plans go in a plans directory. Never put any other document there, even one about a plan (a change list, a review list, a report, notes).
