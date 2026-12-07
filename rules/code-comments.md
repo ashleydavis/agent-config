@@ -18,7 +18,7 @@ How comments in code are laid out and worded. This builds on `writing.md` and `c
 
 ## What has a comment
 
-- Every top-level function, variable and type has a comment block above it saying what it is for, what the intention is with it and why it is done this way rather than another way. Every field of a struct, interface or class has the same kind of comment. Comments state intent, not how the code works. Do not restate the type. Do not put a function's name in its own comment.
+- Every top-level function, variable and type has a comment block above it saying what it is for, what the intention is with it and why it is done this way rather than another way. A function's comment says what it is for, what its inputs are and what it outputs; how it works belongs in comments inside the function, beside the code they describe. Every field of a struct, interface or class has the same kind of comment. Comments state intent, not how the code works. Do not restate the type. Do not put a function's name in its own comment.
 
 ## Wording
 
