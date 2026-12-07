@@ -40,7 +40,7 @@ To be added.
 ## Formatting
 
 - Wrap the body of every `if` statement in curly brackets, even when it is one line.
-- Run `zig fmt` only on code that is already formatted with it. Never let it cause large formatting-only changes to existing code.
+- Never run `zig fmt`: it causes unnecessary formatting changes.
 - Hard limit all lines to at most 100 columns. To wrap a signature, call or data structure, add a trailing comma and let `zig fmt` do the rest.
 - Use blank lines to group a resource allocation with its `defer`: a blank line before the allocation and after the `defer`, so leaks are easier to spot.
 
@@ -54,6 +54,23 @@ To be added.
 ## Memory
 
 - Do not create arena allocators unless requested by or approved by the human.
+- Every allocation has one owner and one free. The owner decides when the memory is no longer used; it is not necessarily the function that allocated it. Transfer ownership rather than copying. Copy when two owners need the same bytes, when the value must outlive the allocation it borrows from, or when ownership at a boundary is unclear; borrow only when the lifetime is provable at the allocation site.
+- Avoid `dupe` unless it is absolutely necessary.
+- A function that returns allocated memory returns it owned and says so in its doc comment. Its caller frees it.
+- A function that borrows memory never frees it. A slice passed in as an argument is borrowed unless the function's doc says it takes ownership.
+- Never free a value a caller still owns. A container that stores a key or value the caller also keeps duplicates it and frees its own copy.
+- Free with the allocator that allocated, on the thread that allocated.
+- An allocator is used by one thread only. Each thread makes its own.
+- An allocator is never stored in a struct. Every function that needs one takes it as an argument and passes it to what it calls. The only exception is an allocator that wraps another allocator, which must keep its backing allocator in order to forward to it. The human may request or approve storing one, but this should be uncommon in a repository.
+- The global allocator (`std.heap.smp_allocator`, `std.heap.page_allocator`) is used only in a root call. Never ignore a passed-in allocator, and never replace one with a global allocator.
+- Use `std.json.parseFromSlice`, which returns `std.json.Parsed(T)`, not `parseFromSliceLeaky`. Free the parse with `deinit` once the values made from it are no longer used.
+- If a result must outlive the parse, copy the strings and values it keeps, free the parse, and give the result to its owner; or return the parse alongside the result and free both together. Do not return slices that borrow a parse the caller does not receive and free.
+- Use `toOwnedSlice` to turn an ArrayList into an exact-size slice before returning it. A returned `items` slice keeps the capacity the list grew to.
+- Ownership flags are to be avoided. A value should either be owned by the struct or borrowed from something whose lifetime is known, not switch between the two at runtime. If one struct needs both cases, use separate types for the owning and borrowing versions, or copy the value so the struct always owns it.
+- When an owned value is replaced, free the old one at once unless something can still read it. If a reader can still reach it, keep it only until that reader is finished or the owner is destroyed, then free it. A borrowed value is not freed here at all.
+- Use `defer` for the success path and `errdefer` for each partial allocation that must be undone on an error path. Do not rely on a later `defer` to clean up something that failed before it was reached.
+- A `defer` runs at the end of its scope and reads its variable at that moment, not where it is written. If the variable is reassigned or its memory is freed before then, the defer acts on whatever it holds at the end. Capture the value in a `const` local and defer the free on that.
+- A leak report names where the memory was allocated, not necessarily where it should be freed. Follow the stack to the owner and fix the free there: free where the caller stops using the value, or where the owner stops keeping it.
 
 ## Error handling
 
