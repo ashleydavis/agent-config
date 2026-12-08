@@ -21,11 +21,26 @@ Work out the whole list before showing the first item, so the count and order ar
 
 ## Showing an item
 
+Every item is shown in this format, every time, whichever command or shortcut shows it:
+
 - A heading: `Item <n> of <total>: <title>`.
 - The item in full, as it is in the list. Never shorten it with `...`. When the item names a thing, such as a function or a file section, show that thing too.
 - A short explanation in bullets: what the item is and why it matters.
 - The status and notes already against it.
+- A line `Type:`, then the shortcuts the human can type, one bullet each, with what each one does: the ones under "What the human can type at an item" and any the human has added during the walkthrough.
 - Then stop and wait for the human.
+
+The shortcut list looks like this:
+
+```markdown
+Type:
+- a: approve the item and move on
+- r: reject the item and move on
+- r: <note>: reject the item with a reason and move on
+- n: move on without marking the item
+- n: <note>: write a note against the item and stay on it
+- d: drop the item from the list and move on
+```
 
 ## What the human can type at an item
 
@@ -39,6 +54,8 @@ While a walkthrough is in progress, these meanings replace any other meaning of 
 - `d`: drop the item. Delete it from the list and show the next item.
 
 A status replaces the item's earlier status. Notes add up, one line each.
+
+A mark is written into the list and nowhere else. `a`, `r` and `d` change no code, doc or other file the item is about, even when the item is a decision, a finding or a change the doc is waiting on. A change to anything else is made only when the human asks for it.
 
 ## Marks in the list file
 
