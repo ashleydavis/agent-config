@@ -80,4 +80,6 @@ A saved generated list is laid out like this, with no numbers in the headings so
 - **Next:** the item after the current one.
 - **Restart:** the first item. Marks already written stay.
 - **Resume:** the current item of the walkthrough in this conversation. In a later conversation, the first item of the saved list with no status.
+- **Pause:** set the walkthrough aside at its current item. While it is paused, `a`, `r`, `n` and `d` have no walkthrough meaning. Resume picks it up at the same item.
+- **End:** stop the walkthrough, keeping the marks already written, and report as after the last item.
 - **After the last item:** report in one line how many items were approved, rejected, dropped and noted, and how many have no status.
