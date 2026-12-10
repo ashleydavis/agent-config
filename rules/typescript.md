@@ -38,6 +38,7 @@ These rules apply only to new code and to code being edited. Do not rewrite exis
 ## Types
 
 - Do not use the `any` type, in normal code or in test code, unless the human has requested it. Prefer not to use the `unknown` type either.
+- Do not use optional fields on classes or interfaces unless the human has requested them.
 - Interface methods use method signature syntax (`doSomething(arg: string): void`), not arrow property syntax (`doSomething: (arg: string) => void`).
 - Unless the human asks for something else, date and time fields are `Date`, never a string or a unix number. Durations are numbers with the unit in the field name (`timeoutMs`).
 - Never use anonymous object types inline (e.g. `Promise<{ foo: number }>`). Always define a named interface instead, unless specifically asked to use an anonymous type. The one exception is the type of an options object parameter.
