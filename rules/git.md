@@ -8,6 +8,7 @@ The human can explicitly ask to override any of these rules. When they do, follo
 - If the human asks for a PR, it means they also want a push.
 - When you create a remote repository or first push a local one, always add it as a git remote (`origin` unless one exists), using its SSH URL where possible, and set the upstream on the first push. Never push to a bare URL instead. This is the one git configuration change allowed without being asked.
 - Give every branch and worktree a meaningful name based on what is implemented there. Never leave a generated or random name, such as an agent id.
+- Never clone a repository unless the human has asked for it or authorized it.
 - Where a repository is cloned:
   - When `~/tickets` exists, clone it under the subdirectory of `~/tickets` for the ticket being worked on. When the ticket or its subdirectory cannot be worked out, ask.
   - Otherwise clone it under the subdirectory of `~/projects` for the project being worked on, creating that subdirectory when there is none. When the project is not known, ask.
