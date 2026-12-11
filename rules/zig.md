@@ -34,7 +34,6 @@ To be added.
 
 ## Types
 
-- When porting a TypeScript interface to Zig, never hand-roll a vtable (a struct of two or more function pointers). In order of preference, use the standard library's own interface, a plain struct of values, one function pointer with a context or a tagged union.
 - Use explicitly sized types like `u32` for everything. Avoid architecture-specific `usize`.
 
 ## Formatting
@@ -46,7 +45,8 @@ To be added.
 
 ## Naming
 
-- Use `snake_case` for function, variable and file names.
+- Use `snake_case` for function and variable names.
+- Use kebab-case (lowercase with hyphens) for file and directory names, for example `select-key.zig` and `node-readline/`, never `select_key.zig`.
 - Make every function `pub` so a unit test can reach it, and prefix with two underscores a function that is intended to be private and exposed only for its test: `renameIntoPlace` becomes `__renameIntoPlace`.
 - Give names meaning beyond their type. `gpa: Allocator` and `arena: Allocator` say more than `allocator: Allocator`.
 - Name a function so it says what it does or what it returns; a bare noun naming only the type is too little.

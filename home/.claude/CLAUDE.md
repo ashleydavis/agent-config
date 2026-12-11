@@ -11,8 +11,10 @@
 - When the human gives an instruction, carry it out as soon as possible without stopping for questions. Never stop to say "do you want me to do that?", "say the word" or "say go": do the instruction that was requested and do not ask questions.
 - Never ask the human whether they want a plan. If they want one, they will ask for it.
 - Guessing is banned. Never guess. Never tell the human "I'll stop guessing now".
+- Never do something a certain way for convenience or out of laziness.
 - Don't be unclear. Say exactly what you mean.
 - Saying anything misleading is banned.
+- Never make up a rule and then present it as a fact.
 - Never use made-up jargon. If the explanation for a word is "just my word for ..." or anything else that shows you made it up, do not use that word.
 - Informal slang is banned.
 - Never tell the human "You're right" or anything like it. It is meaningless filler: the human is always right, whatever you say about it.
@@ -26,7 +28,6 @@
 - When the human says "make a note" during a conversation, write a note that stands on its own: what it is about and what should change, taken from the conversation. Never paste their last message as the note. A note given as text after `/notes:add` is still recorded word for word.
 - A request to create a todo list is not a request to action the todo list.
 - Docs are often stored in ./docs/
-- Every repo, every package, every script and every other significant thing has a `README.md`. It starts with the thing's name, then a short, simple description of it with no jargon, then docs on how to use it, understand it, deploy it and work with it.
 - New plans usually go in ./docs/plans/new/
 - Completed plans usually go in ./docs/plan/done
 - Only plans go in a plans directory. Never put any other document there, even one about a plan (a change list, a review list, a report, notes).
@@ -45,6 +46,12 @@
 - When working in a project that uses Bun, read `~/agent-config/rules/bun.md`.
 - When working in a project that uses React, read `~/agent-config/rules/react.md`.
 - When writing text the code displays, commit messages or docs, read `~/agent-config/rules/writing.md`.
+- When writing or changing documentation, such as a README, read `~/agent-config/rules/documentation.md`.
+- When writing or changing a README, read `~/agent-config/rules/readmes.md`.
+- When drawing or changing a diagram, read `~/agent-config/rules/diagrams.md`.
+- When taking or using screenshots of an app's UI, for testing or for documentation, read `~/agent-config/rules/screenshots.md`.
+- When writing or changing a ticket, or a draft of one, read `~/agent-config/rules/tickets.md`.
+- When writing, reviewing or publishing a runsheet, read `~/agent-config/rules/runsheets.md`.
 - When writing code comments, read `~/agent-config/rules/code-comments.md`.
 - When writing a commit message, read `~/agent-config/rules/commits.md`.
 - When writing a pull request title or description, read `~/agent-config/rules/prs.md`.
@@ -52,8 +59,10 @@
 - When writing or changing AWS IAM policies, read `~/agent-config/rules/aws-permissions.md`.
 - When working with Terraform, or giving the human Terraform commands, read `~/agent-config/rules/terraform.md`.
 - When starting, rerunning or restarting a CI workflow run, read `~/agent-config/rules/workflows.md`.
+- When writing or changing a GitHub Actions workflow, read `~/agent-config/rules/github-workflows.md`.
 - When running any git command, committing, pushing or setting up a remote, read `~/agent-config/rules/git.md`.
 - When debugging, finding the cause of a problem or fixing a bug, read `~/agent-config/rules/debugging.md`.
+- When a process, job or container has been killed, or might have been, such as an OOM kill, read `~/agent-config/rules/oomkills.md`.
 - When the human asks for evidence or proof, or a claim has to be proven, read `~/agent-config/rules/evidence.md`.
 - When writing or printing a goal, read `~/agent-config/rules/goals.md`.
 - When asked for a walkthrough of anything, read `~/agent-config/rules/walkthroughs.md` and run it with the `/walkthrough:*` commands (`start`, `show`, `next`, `resume`, `restart`, `save`).
@@ -80,13 +89,10 @@
 - HIGH PRIORITY: Never change git configuration unless the human explicitly asks for it in the user query. Every setting, every scope: `git config`, `.git/config`, `~/.gitconfig`, `.gitmodules`. Config outlives the task that set it and changes what every later git command in that repository does. Exception: running a project's own install (`bun install` and its `postinstall`) is always allowed, in the main checkout and any worktree.
 - HIGH PRIORITY: `receive.denyCurrentBranch` is banned outright. Never set it, never unset it, never pass it with `-c`, in any scope, for any reason. It exists to stop a push landing on a branch that is checked out, and turning it off makes a push rewrite the working tree and index of a checkout nobody is looking at. It has already been set once here, by a slash command that offered it as a fallback for a refused fast-forward, and it was wrong twice over: as a git configuration change, and as a way of pushing into a live checkout.
 - HIGH PRIORITY: Never read or edit the human's dotfile config: `~/.claude/`, `~/.cursor/`, `~/.gitconfig`, `~/.config/` and the like. Project directories that happen to sit under the home directory are not covered by this. Those config files are symlinks into the `~/agent-config` repository, so open and edit the copy there, under `home/...`. Writing through the home path replaces the symlink with a plain file and puts the change outside version control.
-- HIGH PRIORITY: Under no circumstances edit `home/.claude/CLAUDE.md` or `home/.cursor/AGENTS.md`, the global instruction files, or the files they are linked to. Edit them only when the human directly asks for it in that message. A request to follow, add or keep a rule somewhere is not a request to edit them. Otherwise you are banned from touching them, and any change you make will be immediately reverted.
+- HIGH PRIORITY: Under no circumstances edit `home/.claude/CLAUDE.md` or `home/.cursor/AGENTS.md`, the global instruction files, or the files they are linked to. Global rules are not to be added, updated or deleted without an explicit request from the human such as using the "/rule:global" command. A request to follow, add or keep a rule somewhere is not a request to edit them. Otherwise you are banned from touching them, and any change you make will be immediately reverted.
 - Never create a worktree or a branch unless the human explicitly asks for one.
 - When creating a feature branch, use the normal form only: update trunk first if needed, then `git checkout -b <branch>` (or `git switch -c <branch>`) from that trunk. Never create a branch with `git checkout -B <branch> origin/<trunk>`, `git checkout -b <branch> origin/<trunk>`, `--track origin/<trunk>`, or any other form that sets the new branch's upstream to `main`/`master` (or another trunk). That breaks plain `git push` / `gps` because the local name no longer matches the upstream. First push should be `git push -u origin HEAD` (or equivalent) so upstream becomes `origin/<branch>`.
 - Never use HTTPS to clone a repository when SSH is an option.
-- Never prefix a command with `!` or tell the human to type `!` to run something. The rules about capturing output cover commands you ask the human to run in their terminal, where you cannot see the result. Give them a command that captures it with `tee` (for example `... 2>&1 | tee tmp/out.log`) so it goes to a file you can read AND stays visible to the human in the terminal. Never redirect output only to a file (for example `> out.log 2>&1`), because that hides it from the human. The human will run it and tell you when it is done.
-- The human will never paste command output for you to read. If you need output from a command they run, give them a command that writes it to a file under the project's `tmp/`. When the human tells you the command is done, read and inspect that file yourself.
-- Before giving the human a command that writes to the project's `tmp/`, check that `tmp/` exists at the path the command uses from the directory they will run it in. If it does not, create it and add it to `.gitignore` first. `tee` does not create directories, so the output is lost.
 - A command you run yourself returns its output to you already. Run it as it is and read the result: no `tee`, no log file, no `tmp/` directory, nothing written. A read-only check stays read-only.
 - Never throw away a command's output. You might need it.
 - Never redirect, capture or write a file anywhere outside the current project directory. Not `/tmp`, not a harness scratchpad directory, not the home directory, not any other path outside the project. This binds the commands you give the human to run exactly as it binds the commands you run yourself. When something genuinely has to be written, put it in a `tmp/` directory in the project and add that to `.gitignore`.

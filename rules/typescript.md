@@ -7,6 +7,8 @@ paths:
 
 # TypeScript coding rules
 
+When the project keeps data in files that people edit, such as YAML or JSON for each customer or service, also read [data.md](data.md).
+
 The human can explicitly ask to override any of these rules. When they do, follow the request and do not argue against it.
 
 These rules apply only to new code and to code being edited. Do not rewrite existing code just to make it match these rules unless the human has explicitly asked for that.

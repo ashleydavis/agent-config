@@ -9,3 +9,4 @@
 - A catch that exists only to silence an error is removed, and the error's cause is fixed instead.
 - A test must not catch and ignore an error to keep a run green. The same rule applies to a retry that hides a failure.
 - A comment that says an error is expected does not make ignoring it acceptable.
+- Code that fills in template or variable references fails with an error when it cannot resolve one. Never pass the unresolved reference on as text.

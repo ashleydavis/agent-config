@@ -30,9 +30,12 @@ The human can explicitly ask to override any of these rules. When they do, follo
 - A summary, by you or another agent, in place of the output it summarises.
 - An extract chosen to hide a failure, a warning or a contradicting line.
 - A result remembered from earlier in the conversation, before the code changed.
+- A log or output file that a run in this session did not write, because it may be stale.
 
 ## Reporting it
 
 - Lead with the evidence, then the claim it supports.
 - Say where the full evidence is saved.
 - Say plainly what was not checked, and which parts are inference rather than observation.
+- When a search finds nothing, report where it looked, such as "not in the production account", never "does not exist". Other accounts, regions or repos may still hold it, and "does not exist" claims a search that never happened.
+- When checking a deployed change through metrics, logs or a UI, first find data that carries a marker of the new version, such as a version attribute, a build ID or a known value sent from the source. Then check the rest. Data from before the change can otherwise pass as proof that the change works, and "no errors in the logs" does not show that anything arrived.

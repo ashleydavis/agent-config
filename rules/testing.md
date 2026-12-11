@@ -17,7 +17,6 @@ These rules apply when writing or running tests.
 - Do not force all tests to run, and do not use the `--force` argument, including on the "test everything" script. If the test script caches results and skips tests that do not need to run, those tests do not have to run, so do not force them.
 - A unit test reaches nothing outside the process: no network, no cloud account, no emulator. External dependencies must be mocked. Do not use real external dependencies. Put every external service behind an interface, with a real implementation, a mock and a way to inject faults, so tests can make the service fail.
 - When writing a test, put a description at the top explaining its goal and method.
-- "Stand in", "stand-in" and "stands in" are banned terminology, in code, comments, docs and names. Call the thing a mock.
 - Product code never references test code. Mocks, fakes, stubs, test helpers and fixtures live in test files, never in product files. Product code never holds code that only tests use, such as an interface, callback list or export kept for a mock. The one exception is the Zig block that imports a code file's test file.
 - Never write tests for a mock, fake or stub. Write tests only for production code.
 - Never fake a test. Tests should always validly test the prod code they are testing. They should fail if that prod code is broken.
@@ -25,3 +24,5 @@ These rules apply when writing or running tests.
 - All tests must be capable of running in parallel with themselves, otherwise we can't do parallel work in worktrees.
 - If multiple test runs need to happen, divide the work up into subagents to get through it in parallel where possible.
 - Don't run any tests sequentially, run them in parallel always, especially for worktrees (the purpose of worktrees is to work in parallel).
+- Before deploying a configuration file, check it with the validator that comes with the tool that reads it, such as `otelcol validate`, `terraform validate` or `helm template`. Do this locally and in CI. A mistake caught by the validator takes seconds to fix. The same mistake found after deploying can stop the service from starting. For Helm charts, also read [helm.md](helm.md).
+- A change goes to production only after it has passed in staging the same tests that production would need. Where possible, the production deploy checks this itself, for example by refusing a version that has no passing staging run. "It applied without errors" and "the endpoint answers" don't count as passing. A staging check that is weaker than production's lets through problems that customers then find.

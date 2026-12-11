@@ -2,6 +2,8 @@
 
 These rules apply to code in every language. The language rules files add to them.
 
+When the project keeps data in files that people edit, such as YAML or JSON for each customer or service, also read [data.md](data.md).
+
 The human can explicitly ask to override any of these rules. When they do, follow the request and do not argue against it.
 
 These rules apply only to new code and to code being edited. Do not rewrite existing code just to make it match these rules unless the human has explicitly asked for that.
@@ -36,6 +38,7 @@ Inspired by [Tiger Style](https://github.com/tigerbeetle/tigerbeetle/blob/main/d
 
 - Prefer to minimize the size of code changes.
 - No overengineering. Write the simplest code that does what was asked. No unneeded abstraction, configurability or features for later.
+- When something in the code has no good reason to exist, remove it in the same change.
 - Never reformat or rewrite entire files. Only edit the specific lines that need to change.
 
 ## Code structure
@@ -57,6 +60,25 @@ Inspired by [Tiger Style](https://github.com/tigerbeetle/tigerbeetle/blob/main/d
 - Do not duplicate variables or take aliases to them, so state cannot get out of sync.
 - Prefer simpler return types, so callers have fewer cases to handle: nothing beats a yes/no, a yes/no beats a value, a value beats a value that may be missing. That in turn beats a value that may be an error.
 - Treat an index, a count and a size as distinct types, even though all three are integers. Index to count: add one. Count to size: multiply by the unit. Most off-by-one errors come from mixing them up.
+- A workflow, script or tool never accepts an input that it ignores. Remove the input instead, because a reader would set it carefully, expect a result and get none.
+- When a script, tool or program shows results from more than one source, such as several clusters, accounts, regions, files or parallel jobs, it labels each result with the source it came from. Use a header before each source's section, or a prefix on each line when the output from parallel jobs is mixed together. Without the label, the reader cannot tell which source an error or a result came from. For example, `terraform plan` run in four workspaces at once:
+
+    ```
+    [dev]     Plan: 0 to add, 1 to change, 0 to destroy.
+    [prod-eu] Error: creating S3 bucket: BucketAlreadyExists
+    [staging] Plan: 0 to add, 1 to change, 0 to destroy.
+    [prod-us] No changes.
+    ```
+- A script or tool prints colour only when its output goes to a terminal. When the output is sent to a file or another program, it prints plain text. Colour codes in a file or a log show up as stray characters such as `[0m` and make the text hard to read and search. To do this:
+    - Check whether standard output is a terminal before printing colour: `[ -t 1 ]` in bash, `process.stdout.isTTY` in TypeScript, `std.posix.isatty` in Zig.
+    - Turn colour off when the `NO_COLOR` environment variable is set to anything other than an empty string. This is a common standard that many tools follow.
+    - Accept a `--no-color` option, so colour can be turned off even in a terminal.
+    - When the script runs another tool whose output goes to a file or a log, pass that tool its own option for turning colour off, such as `terraform plan -no-color`.
+
+## Tools that change real systems
+
+- A script or tool that changes real systems makes no changes when it is run with no arguments. Changes need an explicit request: a subcommand, such as `apply`, or a `--commit` option. The tool also has a way to print each change it would make without making any, such as a `--dry-run` option or a run without `--commit`. Someone trying a tool out to see what it does then changes nothing by accident, and can see what will happen before anything is changed.
+- A script or tool built to change production prints each change or command before making it, and waits for the human to approve it. After the change or command, it prints what it does and why it is needed, in plain words with no made-up terms. Only after the human approves does it make that change or run that exact command. For example, a script that runs AWS CLI commands prints the full command, then asks the human to confirm before running it. Production changes can't be taken back easily, so the human must see and understand each one before it happens.
 
 ## Formatting
 
@@ -72,6 +94,7 @@ Inspired by [Tiger Style](https://github.com/tigerbeetle/tigerbeetle/blob/main/d
 - Avoid vendoring third-party tools, libraries or code where possible, unless there is a significant benefit (justify it in a comment or doc) or the human requests it. Anything vendored comes with a script that updates the vendored copy to the latest version. Anything vendored also comes with a `.md` file next to it that explains what it is, why it is needed, how to update it (pointing to the update script) and the justification for vendoring it.
 - When a dependency or tool is added or updated, lock it to the latest version as an exact version, so every machine and every run uses the same one. Never lock to the string `latest`, in `mise.toml`, `package.json`, workflows, scripts or anywhere else. Do not update dependencies to new versions unless there is a significant benefit (document it in a comment or doc) or the human has requested it.
 - Never patch, reimplement or reinvent third-party tools, libraries or code unless the human requests it.
+- The `third-party/` directory is for code from a third party, never for code you create.
 
 ## Testing
 
@@ -79,9 +102,7 @@ Inspired by [Tiger Style](https://github.com/tigerbeetle/tigerbeetle/blob/main/d
 
 ## Shell scripts
 
-- Give every shell script `#!/usr/bin/env bash`, a `.sh` extension, `bash -n` run over it, the executable bit set and usage printed when it is run with no arguments.
-- Every new shell script comes with a markdown file beside it, named after the script, covering what it is for, how it is invoked and what each argument means. Keep it current. When you edit an existing shell script that has no such file, add one. Do not add one for existing shell scripts you are not touching.
-- Do not write tests for shell scripts, however you can and should manually test every shell script you create or edit.
+- When writing or changing a shell script, read and follow [shell-scripts.md](shell-scripts.md).
 
 ## Git pre-commit hook
 

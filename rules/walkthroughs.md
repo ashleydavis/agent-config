@@ -84,8 +84,8 @@ A saved generated list is laid out like this, with no numbers in the headings so
 ## Saving a generated list
 
 - Save it only when the human asks (`/walkthrough:save`) or when a mark has to be written against an item.
-- Before saving, suggest a file name under `docs/` and ask the human to approve it or give another. Save under the approved name only.
-- When a mark comes before the list is saved, ask for the name, save the list, then write the mark and carry on as the mark directs.
+- For `/walkthrough:save`, suggest a file name under `docs/walkthroughs/` and ask the human to approve it or give another. Save under the approved name only.
+- When a mark comes before the list is saved, write nothing yet. Ask one question that names the mark, the item, the item count and the full path you suggest under `docs/walkthroughs/`, for example: "Approving item 3 means saving the list of 41 items to a file first. Do you want it saved as `<project directory>/docs/walkthroughs/<topic>.md`?", with the real project directory and topic in place of the placeholders. Then stop and wait. Save under the name the human approves or gives, write the mark, and carry on as the mark directs.
 
 ## Changes during an item
 
