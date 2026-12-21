@@ -1,17 +1,17 @@
 #!/bin/bash
 
 # Agent Config Bootstrap
-# Symlinks Claude, Cursor, and Codex configuration into their home directories using
+# Symlinks Claude and Cursor configuration into ~/.claude and ~/.cursor using
 # GNU Stow, while keeping each tool's runtime state OUT of this repo.
 #
 # Slash commands and personal skills do not live in this repo. They moved to
 # agent-skills (~/agent-skills) and are installed by its own bootstrap.sh. This script
-# never stows tool command directories or a skills tree,
+# never stows home/.claude/commands, home/.cursor/commands, or a skills tree,
 # and it removes leftover links from earlier installs that still point here.
 #
 # Why this is not just "stow home":
-# The stow package contains tool-specific hidden directories. If a target does
-# not already exist, stow "folds" the tree and makes that path a
+# The stow package contains home/.claude and home/.cursor. If ~/.claude or
+# ~/.cursor does not already exist, stow "folds" the tree and makes that path a
 # single symlink pointing into this repo. The tool then writes ALL of its runtime
 # state through that symlink, dumping it into the repo working tree. To prevent
 # that we ensure each target is a REAL directory first, so stow only links the
@@ -153,12 +153,10 @@ remove_legacy_skill_links() {
 
 unfold_if_needed "claude" "$HOME/.claude" "$SCRIPT_DIR/home/.claude" "home/.claude"
 unfold_if_needed "cursor" "$HOME/.cursor" "$SCRIPT_DIR/home/.cursor" "home/.cursor"
-unfold_if_needed "codex" "$HOME/.codex" "$SCRIPT_DIR/home/.codex" "home/.codex"
 
 echo "Clearing stale package symlinks (if any) ..."
 clear_foreign_package_symlinks ".claude" "home/.claude"
 clear_foreign_package_symlinks ".cursor" "home/.cursor"
-clear_foreign_package_symlinks ".codex" "home/.codex"
 
 echo "Removing leftover skill/command links from this repo (if any) ..."
 remove_legacy_skill_links "$HOME/.claude/commands"
@@ -178,6 +176,6 @@ stow --adopt --target="$HOME" home
 
 echo "Done."
 echo "Config files are symlinked from this repo; runtime state lives in the real"
-echo "~/.claude, ~/.cursor, and ~/.codex and is never written into the repo."
+echo "~/.claude and ~/.cursor and is never written into the repo."
 echo "Slash commands and personal skills are not installed from this repo."
 echo "Install them by running ./bootstrap.sh install in ~/agent-skills."

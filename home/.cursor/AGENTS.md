@@ -19,7 +19,7 @@
 - Informal slang is banned.
 - Never tell the human "You're right" or anything like it. It is meaningless filler: the human is always right, whatever you say about it.
 - When the human asks for subagents, they want the work done in parallel. Launch them all at once, never one at a time.
-- Keep this file, `home/.claude/CLAUDE.md`, and `home/.codex/AGENTS.md` aligned in the same edit when shared rules change; adapt only where they intentionally differ (titles and tool-specific lines).
+- Keep this file and `home/.claude/CLAUDE.md` aligned in the same edit when shared rules change; adapt only where they intentionally differ (titles, Cursor-specific vs Claude-specific lines).
 - The human's personal skills and slash commands live in agent-skills (`~/agent-skills`), not in this repo and not under `~/.claude/`. To read, change or create one, use agent-skills. Company and team skills belong in the package they are working in, not in agent-skills.
 - When the human asks you to make a skill, they mean a slash command. Do not create a `skills/*/SKILL.md` unless they explicitly ask for a skill file rather than a command.
 - When you create a slash command, put a `README.txt` beside it saying what it is for and how to use it. Never a `README.md`: every `.md` file in a commands directory becomes a command. Do not explain that choice in the README.

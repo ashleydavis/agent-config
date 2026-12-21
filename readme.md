@@ -2,7 +2,7 @@
 
 **Skills and slash commands have moved** to [`~/agent-skills`](https://github.com/ashleydavis/agent-skills). Install them by running `./bootstrap.sh install` in that repo.
 
-Personal Claude Code, Cursor, and Codex global configuration: instructions, settings, and permissions rules.
+Personal Claude Code and Cursor global configuration: instructions, settings, and permissions rules.
 
 ## Layout
 
@@ -13,11 +13,8 @@ home/
 │   ├── settings.json      # Claude Code settings (permissions, hooks)
 │   ├── permissions.yaml   # Top-level permissions config
 │   └── permissions.d/     # Modular permissions rules (compiled into settings)
-├── .cursor/
-│   └── AGENTS.md          # Global Cursor instructions
-└── .codex/
-    ├── AGENTS.md          # Global Codex instructions
-    └── personal.config.toml  # Codex CLI profile
+└── .cursor/
+    └── AGENTS.md          # Global Cursor instructions
 ```
 
 The `home/` subdirectory is the GNU Stow "package". Its contents are symlinked into `$HOME`.
@@ -42,18 +39,11 @@ cd ~/agent-config
 ./bootstrap.sh
 ```
 
-`bootstrap.sh` symlinks the individual config entries under `home/.claude/`, `home/.cursor/`, and `home/.codex/` into the matching directories under `$HOME`.
-
-### Codex CLI
-
-The `codex` alias in `~/tools/aliases.sh` runs `codex --profile personal`. Load the aliases
-in your shell to use automatic review and disable terminal notifications. Scripts can pass
-`--profile personal` explicitly. Codex saves project trust and UI state in
-`~/.codex/config.toml`, outside this repository.
+`bootstrap.sh` symlinks the individual config entries under `home/.claude/` and `home/.cursor/` into `~/.claude/` and `~/.cursor/` (so `~/.claude/CLAUDE.md` → `~/agent-config/home/.claude/CLAUDE.md`, `~/.cursor/AGENTS.md` → `~/agent-config/home/.cursor/AGENTS.md`, etc.).
 
 ### Why bootstrap doesn't just run `stow home`
 
-The stow package contains tool-specific hidden directories. If a target such as `~/.claude`, `~/.cursor`, or `~/.codex` does not already exist, stow performs **tree folding** and makes that path itself a single symlink into this repo. The tool then writes all of its runtime state through that symlink, dumping it into the repo working tree.
+The stow package contains `home/.claude` and `home/.cursor`. If either `~/.claude` or `~/.cursor` does not already exist, stow performs **tree folding** and makes that path itself a single symlink into this repo. The tool then writes all of its runtime state through that symlink, dumping it into the repo working tree.
 
 To prevent this, `bootstrap.sh` ensures both targets are **real directories** before stowing, so only the individual config files/dirs are symlinked and runtime state stays in the real home dirs. The script is idempotent and self-healing: if it finds either path already folded into a single symlink, it un-folds it and moves any non-tracked runtime state back out of the repo. It also replaces stale package-entry symlinks that point outside this repo (e.g. leftovers after a directory rename) and `--adopt`s plain-file conflicts so a re-run does not abort.
 
