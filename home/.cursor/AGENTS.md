@@ -90,6 +90,7 @@
 - HIGH PRIORITY: Under no circumstances edit `home/.claude/CLAUDE.md` or `home/.cursor/AGENTS.md`, the global instruction files, or the files they are linked to. Global rules are not to be added, updated or deleted without an explicit request from the human such as using the "/rule:global" command. A request to follow, add or keep a rule somewhere is not a request to edit them. Otherwise you are banned from touching them, and any change you make will be immediately reverted.
 - Never create a worktree or a branch unless the human explicitly asks for one.
 - When creating a feature branch, use the normal form only: update trunk first if needed, then `git checkout -b <branch>` (or `git switch -c <branch>`) from that trunk. Never create a branch with `git checkout -B <branch> origin/<trunk>`, `git checkout -b <branch> origin/<trunk>`, `--track origin/<trunk>`, or any other form that sets the new branch's upstream to `main`/`master` (or another trunk). That breaks plain `git push` / `gps` because the local name no longer matches the upstream. First push should be `git push -u origin HEAD` (or equivalent) so upstream becomes `origin/<branch>`.
+- Do not clone a repo unless the human requests it.
 - Never use HTTPS to clone a repository when SSH is an option.
 - A command you run yourself returns its output to you already. Run it as it is and read the result: no `tee`, no log file, no `tmp/` directory, nothing written. A read-only check stays read-only.
 - Never throw away a command's output. You might need it.
