@@ -4,6 +4,7 @@
 - HIGH PRIORITY: Always load `~/agent-config/rules/communication.md`, at the start of every conversation, and follow every rule in it in every reply to the human.
 - Never write anything at all about what rules, instructions or config you load, have loaded or follow, or that you are loading them silently. Do not name, describe, announce or refer to them. Loading them is invisible to the human.
 - Never quote, cite or paraphrase a rule, instruction or config to the human.
+- Never tell the human where to put a rule.
 - When the human tells you to do something, do it, and say nothing about rules.
 - Keep CLAUDE.md and AGENTS.md files terse. They are loaded into context for every task, so state the rule and nothing more: no lists of examples, no worked illustrations.
 - Stopping to ask the human is extremely undesirable. When an agent does this, it wastes time doing nothing when it could be working. Docs in this repo should never include text like "stop and ask the human".
