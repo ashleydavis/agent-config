@@ -1,0 +1,384 @@
+/* @theme talk-dark */
+
+@import 'default';
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  --black: #18181b;
+  --red: #c91d1f;
+  --white: #ffffff;
+  --dark-grey: #4e4e4e;
+  --mid-grey: #939395;
+  --off-white: #eeeeee;
+  --blue: #1077b6;
+  --green: #2aa763;
+  --orange: #e67600;
+  --surface: #1f1f23;
+  --font: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+section {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.35;
+  padding: 56px 72px 64px;
+}
+
+section::after {
+  color: var(--mid-grey);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+blockquote,
+table {
+  font-family: var(--font);
+}
+
+h1 {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--white);
+  margin: 0 0 0.4em;
+}
+
+h1 strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin: 0 0 0.7em;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  margin: 0 0 0.4em;
+}
+
+p,
+li {
+  color: var(--off-white);
+}
+
+a {
+  color: var(--white);
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  background: var(--surface);
+  color: var(--white);
+}
+
+code {
+  font-size: 0.86em;
+  padding: 0.08em 0.32em;
+  border: 1px solid var(--dark-grey);
+  border-radius: 4px;
+}
+
+strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+em {
+  color: var(--mid-grey);
+  font-style: normal;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+li {
+  margin: 0.28em 0;
+}
+
+li::marker {
+  color: var(--red);
+}
+
+table {
+  font-size: 22px;
+  width: 100%;
+}
+
+th {
+  font-weight: 600;
+  color: var(--white);
+  border-color: var(--dark-grey);
+}
+
+td {
+  color: var(--off-white);
+  border-color: var(--dark-grey);
+}
+
+img {
+  background: transparent;
+}
+
+header,
+footer {
+  font-family: var(--font);
+  color: var(--mid-grey);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Title slide */
+section.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 88px;
+}
+
+section.title h1 {
+  font-size: 64px;
+  margin-bottom: 0.35em;
+}
+
+section.title h1::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 4px;
+  background: var(--red);
+  margin-top: 1.35rem;
+}
+
+section.title p {
+  color: var(--mid-grey);
+  font-size: 24px;
+  margin: 0.15em 0;
+}
+
+section.title p:first-of-type {
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+/* Three-beat problem / solution / result */
+section.beats h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0 0 0.2em;
+}
+
+section.beats p {
+  font-size: 30px;
+  color: var(--white);
+  margin: 0 0 1.1em;
+}
+
+section.beats p:last-child {
+  margin-bottom: 0;
+}
+
+section.beats ul {
+  font-size: 30px;
+  margin: 0 0 1.1em;
+}
+
+section.beats .cols {
+  display: flex;
+  flex-direction: row;
+  gap: 48px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex: 1;
+}
+
+section.beats .cols > div {
+  flex: 0 0 auto;
+}
+
+section.beats .cols ul {
+  margin-bottom: 0;
+}
+
+/* Roadmap: equal lanes, left to right, filling the slide */
+section.roadmap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+section.roadmap .lanes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  align-items: stretch;
+  flex: 1;
+}
+
+section.roadmap .lanes > div {
+  background: var(--surface);
+  border-top: 4px solid var(--mid-grey);
+  border-radius: 8px;
+  padding: 28px 26px;
+  position: relative;
+}
+
+section.roadmap .lanes > div.now {
+  border-top-color: var(--green);
+}
+
+section.roadmap .lanes > div.soon {
+  border-top-color: var(--blue);
+}
+
+section.roadmap .lanes > div.later {
+  border-top-color: var(--orange);
+}
+
+section.roadmap .lanes > div.future {
+  border-top-color: var(--red);
+}
+
+section.roadmap .lanes > div:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -31px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mid-grey);
+  font-size: 32px;
+}
+
+section.roadmap h3 {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-grey);
+  margin-bottom: 0.6em;
+}
+
+section.roadmap ul {
+  font-size: 27px;
+  padding-left: 1.1em;
+}
+
+/* Resources: names with their full links underneath */
+section.resources li {
+  margin-bottom: 0.9em;
+}
+
+section.resources a {
+  display: block;
+  font-size: 20px;
+  color: var(--mid-grey);
+  word-break: break-all;
+}
+
+/* Diagram slides: title + image */
+section.diagram {
+  padding: 40px 48px 48px;
+}
+
+section.diagram h2 {
+  font-size: 26px;
+  margin-bottom: 0.45em;
+}
+
+section.diagram p {
+  font-size: 18px;
+  color: var(--mid-grey);
+  margin: 0.35em 0 0;
+}
+section.diagram .split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  flex: 1;
+}
+
+section.diagram .split img {
+  width: 100%;
+  height: auto;
+}
+
+/* Closing / transition */
+section.close {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+section.close h1::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 4px;
+  background: var(--red);
+  margin-top: 1.2rem;
+}
+
+section.close p {
+  color: var(--mid-grey);
+  font-size: 24px;
+}
+
+/* Text and table slides with more on them than a diagram slide */
+section.dense {
+  font-size: 22px;
+  padding: 40px 56px 48px;
+}
+
+section.dense h2 {
+  font-size: 30px;
+  margin-bottom: 0.4em;
+}
+
+section.dense li {
+  margin: 0.18em 0;
+}
+
+section.dense table {
+  font-size: 18px;
+}
+
+section.dense th,
+section.dense td {
+  background: var(--surface);
+  padding: 6px 10px;
+}
+
+/* A diagram beside its bullets: keep tall diagrams inside the slide */
+section.diagram .split img {
+  width: auto;
+  max-width: 100%;
+  max-height: 580px;
+  justify-self: center;
+}
+
+section.diagram .split li {
+  font-size: 22px;
+}

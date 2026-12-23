@@ -1,0 +1,14 @@
+flowchart LR
+  request["Request arrives"] --> cached{"Answer in<br/>the cache?"}
+  cached -->|yes| reply["Reply sent<br/>(milliseconds)"]
+  cached -->|no| work["Service works<br/>out the answer"]
+  work --> store["Answer stored<br/>in the cache"] --> reply
+  old["Cache entry older<br/>than 5 minutes"] --> drop["Entry removed"]
+
+  linkStyle 1 stroke:#2AA763,stroke-width:2px
+  linkStyle 2,3,4,5 stroke:#1077B6,stroke-width:2px
+
+  classDef goodBox stroke:#2AA763,stroke-width:2px
+  class reply goodBox
+  classDef stepBox stroke:#1077B6,stroke-width:2px
+  class request,work,store,old,drop stepBox

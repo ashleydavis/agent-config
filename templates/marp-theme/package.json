@@ -1,0 +1,14 @@
+{
+  "name": "marp-theme-example",
+  "private": true,
+  "scripts": {
+    "diagrams": "./build-diagrams.sh",
+    "slides": "marp --no-stdin slides.md --theme-set theme.css --html --allow-local-files -o slides.html",
+    "pdf": "marp --no-stdin slides.md --theme-set theme.css --html --allow-local-files --pdf -o slides.pdf",
+    "build": "./build-diagrams.sh && marp --no-stdin slides.md --theme-set theme.css --html --allow-local-files -o slides.html"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "@mermaid-js/mermaid-cli": "12.2.0"
+  }
+}
