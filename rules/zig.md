@@ -13,6 +13,7 @@ These rules apply only to new code and to code being edited. Do not rewrite exis
 - Watch for buffer bleeds: a buffer that is not fully used, with its padding not zeroed, which can leak data.
 - Show your intent with division: use `@divExact()`, `@divFloor()` or `std.math.divCeil()` so the reader knows you have thought about rounding.
 - Assert the relationships between compile-time constants, to check and document invariants and type sizes before the program runs.
+- A shared code library never reads the environment. Any input the library needs is passed in explicitly, never read by the library itself, because letting it read what it wants is a security issue.
 
 ## Project layout
 
@@ -41,6 +42,7 @@ To be added.
 - Wrap the body of every `if` statement in curly brackets, even when it is one line.
 - Never run `zig fmt`: it causes unnecessary formatting changes.
 - Hard limit all lines to at most 100 columns. To wrap a signature, call or data structure, add a trailing comma and let `zig fmt` do the rest.
+- When updating code, do not break an existing function or function call over multiple lines: it makes the diff difficult to review. Breaking a new one is fine.
 - Use blank lines to group a resource allocation with its `defer`: a blank line before the allocation and after the `defer`, so leaks are easier to spot.
 
 ## Builds
@@ -59,6 +61,7 @@ To be added.
 
 - Arenas are banned. Do not use an arena allocator, including in tests, unless the human has approved that use. The name `arena` (or similar) is not allowed for allocators, except for exceptions approved by the human.
 - Never initialise a debug allocator in production or release code. Debug allocators must be used in all tests, except where the human has approved otherwise, so leaks fail tests.
+- Never write an arena allocator, a stored allocator or a stored `std.Io` into the code without first asking the human and getting explicit authorisation back. The agent can never decide to use one itself. The question must be asked on its own, not buried in a wall of text, and a question hidden like that never counts as permission granted. Every authorised use carries a comment saying the human authorised it.
 - Every allocation has one owner and one free. The owner decides when the memory is no longer used; it is not necessarily the function that allocated it. Transfer ownership rather than copying. Copy when two owners need the same bytes, when the value must outlive the allocation it borrows from, or when ownership at a boundary is unclear; borrow only when the lifetime is provable at the allocation site.
 - Avoid `dupe` unless it is absolutely necessary.
 - A function that returns allocated memory returns it owned and says so in its doc comment. Its caller frees it.
@@ -66,7 +69,7 @@ To be added.
 - Never free a value a caller still owns. A container that stores a key or value the caller also keeps duplicates it and frees its own copy.
 - Free with the allocator that allocated, on the thread that allocated.
 - An allocator is used by one thread only. Each thread makes its own.
-- An allocator is never stored in a struct. Every function that needs one takes it as an argument and passes it to what it calls. The only exception is an allocator that wraps another allocator, which must keep its backing allocator in order to forward to it. The human may request or approve storing one, but this should be uncommon in a repository.
+- An allocator or a `std.Io` is never stored in a struct. Every function that needs one takes it as an argument and passes it to what it calls. The only exception is an allocator that wraps another allocator, which must keep its backing allocator in order to forward to it.
 - The global allocator (`std.heap.smp_allocator`, `std.heap.page_allocator`) is used only in a root call. Never ignore a passed-in allocator, and never replace one with a global allocator.
 - Use `std.json.parseFromSlice`, which returns `std.json.Parsed(T)`, not `parseFromSliceLeaky`. Free the parse with `deinit` once the values made from it are no longer used.
 - If a result must outlive the parse, copy the strings and values it keeps, free the parse, and give the result to its owner; or return the parse alongside the result and free both together. Do not return slices that borrow a parse the caller does not receive and free.

@@ -10,6 +10,7 @@ These rules apply to names in every language: variables, functions, types, files
 - Never tell things apart only by a number, such as `cluster_1`, `cluster_2` and `cluster_3`. Name each one by what makes it different, such as `batch_jobs`, `web` and `internal_tools`. A number says nothing about what the thing is for, so everyone who meets it has to learn the mapping or look it up every time.
 - A name that needs `and` in it is two functions. Split it and the two names come out on their own.
 - Prefer not to give code a generic name such as `utils`, `helpers`, `support`, `common`, `misc`, `shared` or `manager`, for a file, module, directory, type or function. A generic name says only that something was put there, not what it is. Name what it holds or does.
+- Names with no meaning like "context", "state", "local" and "global" are not valid variable or type names. When a program requires global or local state, declare the variables with meaningful names and avoid names that have no meaning.
 - Put units and qualifiers last in a name, most significant word first: `latencyMsMax`, not `maxLatencyMs`.
 - Use proper capitalisation for acronyms: `VSRState`, not `VsrState`.
 - Where possible, give related names the same number of characters so they line up: `source` and `target`, not `src` and `dest`.
