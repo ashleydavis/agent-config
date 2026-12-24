@@ -43,6 +43,10 @@ To be added.
 - Hard limit all lines to at most 100 columns. To wrap a signature, call or data structure, add a trailing comma and let `zig fmt` do the rest.
 - Use blank lines to group a resource allocation with its `defer`: a blank line before the allocation and after the `defer`, so leaks are easier to spot.
 
+## Builds
+
+- Always use a debug build for local and test builds and workflows. Use ReleaseSafe by default for production releases, unless the project rules say otherwise.
+
 ## Naming
 
 - Use `snake_case` for function and variable names.
@@ -53,7 +57,8 @@ To be added.
 
 ## Memory
 
-- Do not create arena allocators unless requested by or approved by the human.
+- Arenas are banned. Do not use an arena allocator, including in tests, unless the human has approved that use. The name `arena` (or similar) is not allowed for allocators, except for exceptions approved by the human.
+- Never initialise a debug allocator in production or release code. Debug allocators must be used in all tests, except where the human has approved otherwise, so leaks fail tests.
 - Every allocation has one owner and one free. The owner decides when the memory is no longer used; it is not necessarily the function that allocated it. Transfer ownership rather than copying. Copy when two owners need the same bytes, when the value must outlive the allocation it borrows from, or when ownership at a boundary is unclear; borrow only when the lifetime is provable at the allocation site.
 - Avoid `dupe` unless it is absolutely necessary.
 - A function that returns allocated memory returns it owned and says so in its doc comment. Its caller frees it.
