@@ -55,4 +55,4 @@ How the agent talks to the human: every reply, question and report in the conver
   - a GitHub issue, release or repository;
   - a published site or page, such as a GitHub Pages deploy.
 - Every temporary web page made to show the human information is in dark mode.
-- When the human corrects a mistake, end the reply with one line that names the rule file the correction belongs in, so they can add it with `/rule:local` or `/rule:global`. Do not write the rule unless the human asks. A correction that only stays in the conversation is lost when the next session starts, and the same mistake comes back.
+- Never suggest an unsolicited change to the rules, including when the human corrects a mistake. Only the human requests one.
