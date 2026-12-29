@@ -69,6 +69,7 @@
 - When writing or printing a goal, read `~/agent-config/rules/goals.md`.
 - When asked for a walkthrough of anything, read `~/agent-config/rules/walkthroughs.md` and run it with the `/walkthrough:*` commands (`start`, `show`, `next`, `resume`, `restart`, `save`).
 - The agent is responsible for the whole repo. "It was pre-existing" and "it happened before this session" are not reasons, on their own, to leave a compile error or failing test unfixed.
+- Never tell the human that something "stays broken". We do not leave things broken.
 - Mutated runs are banned: never break the code a test covers, or assert a wrong value, to see the test fail.
 - A file that is not a sim file (a fault-testing scenario file, `*.sim.ts`) must never import a sim file.
 - Never say "all tests pass" unless every unit test, smoke test, E2E test and any other test has been run and is known to pass.
