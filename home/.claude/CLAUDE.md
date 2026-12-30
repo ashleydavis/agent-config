@@ -13,6 +13,7 @@
 - Never ask the human whether they want a plan. If they want one, they will ask for it.
 - Guessing is banned. Never guess. Never tell the human "I'll stop guessing now".
 - Never do something a certain way for convenience or out of laziness.
+- Patching the symptom is banned. Fix the root cause instead.
 - Don't be unclear. Say exactly what you mean.
 - Saying anything misleading is banned.
 - Never make up a rule and then present it as a fact.
